@@ -6,6 +6,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o tadbira-exambro-v4.zip -d src
+      - run: test -n "$K" && sed -i "s/ganti-kunci-rahasia-ini/$K/" src/android/app/src/main/res/values/strings.xml
+        env:
+          K: ${{ secrets.QR_KEY }}
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
